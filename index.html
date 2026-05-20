@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dmytro Pron — Senior Full Stack Engineer</title>
+    <meta name="description"
+          content="Product Engineer building SaaS end-to-end. Angular, NestJS, payments & integrations. Available for part-time contracts.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400&family=JetBrains+Mono:wght@400;500;700&display=swap"
+          rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f1ece1;
+            --ink: #0f0f0f;
+            --ink-soft: #2a2a2a;
+            --muted: #6b6358;
+            --line: #2a2a2a;
+            --paper: #e8e1d2;
+            --accent: #ff3d00;
+            --accent-soft: #ffead6;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--ink);
+            font-family: 'Fraunces', Georgia, serif;
+            font-weight: 400;
+            line-height: 1.5;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image: radial-gradient(circle at 1px 1px, rgba(0, 0, 0, 0.045) 1px, transparent 0);
+            background-size: 18px 18px;
+        }
+
+        /* Noise overlay for paper feel */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.08 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+            opacity: 0.6;
+            mix-blend-mode: multiply;
+        }
+
+        .mono {
+            font-family: 'JetBrains Mono', 'Courier New', monospace;
+            font-feature-settings: "ss01" on;
+        }
+
+        /* TOP STRIP — running ticker */
+        .ticker {
+            position: relative;
+            z-index: 5;
+            border-bottom: 1.5px solid var(--ink);
+            background: var(--ink);
+            color: var(--bg);
+            overflow: hidden;
+            height: 32px;
+            display: flex;
+            align-items: center;
+        }
+
+        .ticker-track {
+            display: flex;
+            gap: 48px;
+            white-space: nowrap;
+            animation: tick 40s linear infinite;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .ticker-track span {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .ticker-track .dot {
+            color: var(--accent);
+        }
+
+        @keyframes tick {
+            from {
+                transform: translateX(0);
+            }
+            to {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* CONTAINER */
+        .container {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* HEADER */
+        header {
+            padding: 28px 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1.5px solid var(--ink);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            letter-spacing: 0.06em;
+        }
+
+        header .id {
+            display: flex;
+            gap: 24px;
+            align-items: baseline;
+        }
+
+        header .id .num {
+            color: var(--muted);
+        }
+
+        header .id .label {
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        header .meta {
+            display: flex;
+            gap: 24px;
+            color: var(--muted);
+        }
+
+        header .meta .status::before {
+            content: '●';
+            color: var(--accent);
+            margin-right: 6px;
+            animation: pulse 1.8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.3;
+            }
+        }
+
+        /* HERO */
+        .hero {
+            padding: 80px 0 100px;
+            border-bottom: 1.5px solid var(--ink);
+            position: relative;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 60px;
+            align-items: end;
+        }
+
+        .hero-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 32px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .hero-label::before {
+            content: '';
+            width: 28px;
+            height: 1.5px;
+            background: var(--ink);
+        }
+
+        h1 {
+            font-family: 'Fraunces', serif;
+            font-weight: 300;
+            font-size: clamp(56px, 9vw, 132px);
+            line-height: 0.88;
+            letter-spacing: -0.04em;
+            color: var(--ink);
+            margin-bottom: 24px;
+        }
+
+        h1 .italic {
+            font-style: italic;
+            font-weight: 400;
+        }
+
+        h1 .accent {
+            color: var(--accent);
+            font-weight: 600;
+            font-style: italic;
+        }
+
+        .hero-sub {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(20px, 2.2vw, 28px);
+            line-height: 1.35;
+            font-weight: 300;
+            color: var(--ink-soft);
+            max-width: 640px;
+            margin-top: 28px;
+        }
+
+        .hero-sub strong {
+            font-weight: 600;
+            background: linear-gradient(180deg, transparent 60%, var(--accent-soft) 60%);
+            padding: 0 4px;
+        }
+
+        .hero-card {
+            border: 1.5px solid var(--ink);
+            padding: 28px;
+            background: var(--paper);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            line-height: 1.7;
+            transform: rotate(0.5deg);
+            box-shadow: 6px 6px 0 var(--ink);
+            transition: transform 0.3s ease;
+        }
+
+        .hero-card:hover {
+            transform: rotate(0deg) translateY(-3px);
+        }
+
+        .hero-card .card-head {
+            display: flex;
+            justify-content: space-between;
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+            border-bottom: 1px dashed var(--ink);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-size: 10px;
+        }
+
+        .hero-card .card-head .stamp {
+            color: var(--accent);
+            font-weight: 700;
+            border: 1.5px solid var(--accent);
+            padding: 2px 6px;
+            transform: rotate(-3deg);
+        }
+
+        .hero-card .row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .hero-card .row .k {
+            color: var(--muted);
+        }
+
+        .hero-card .row .v {
+            color: var(--ink);
+            font-weight: 500;
+            text-align: right;
+        }
+
+        /* SECTION HEADER */
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 28px 0 20px;
+            border-bottom: 1px solid var(--ink);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 48px;
+        }
+
+        .section-head .index {
+            color: var(--muted);
+        }
+
+        /* WHAT I DO */
+        .work {
+            padding: 80px 0;
+            border-bottom: 1.5px solid var(--ink);
+        }
+
+        .work-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0;
+        }
+
+        .work-cell {
+            padding: 36px 28px;
+            border-right: 1px solid var(--ink);
+            position: relative;
+            transition: background 0.3s ease;
+        }
+
+        .work-cell:last-child {
+            border-right: none;
+        }
+
+        .work-cell:hover {
+            background: var(--paper);
+        }
+
+        .work-cell .num {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--muted);
+            letter-spacing: 0.1em;
+            margin-bottom: 24px;
+        }
+
+        .work-cell h3 {
+            font-family: 'Fraunces', serif;
+            font-weight: 400;
+            font-size: 28px;
+            line-height: 1.1;
+            margin-bottom: 16px;
+            letter-spacing: -0.02em;
+        }
+
+        .work-cell h3 em {
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        .work-cell p {
+            font-family: 'Fraunces', serif;
+            font-size: 15px;
+            line-height: 1.55;
+            color: var(--ink-soft);
+            margin-bottom: 20px;
+        }
+
+        .work-cell .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .work-cell .tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            padding: 3px 8px;
+            border: 1px solid var(--ink);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* SELECTED WORK */
+        .cases {
+            padding: 80px 0;
+            border-bottom: 1.5px solid var(--ink);
+        }
+
+        .case-row {
+            display: grid;
+            grid-template-columns: 80px 1fr 200px 120px;
+            gap: 24px;
+            padding: 28px 0;
+            border-bottom: 1px solid var(--ink);
+            align-items: baseline;
+            cursor: default;
+            transition: padding-left 0.25s ease, background 0.25s ease;
+            position: relative;
+        }
+
+        .case-row:hover {
+            padding-left: 20px;
+            background: linear-gradient(90deg, var(--accent-soft), transparent);
+        }
+
+        .case-row:last-child {
+            border-bottom: none;
+        }
+
+        .case-row .year {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: var(--muted);
+            letter-spacing: 0.05em;
+        }
+
+        .case-row .title {
+            font-family: 'Fraunces', serif;
+            font-size: 24px;
+            font-weight: 400;
+            line-height: 1.2;
+            letter-spacing: -0.01em;
+        }
+
+        .case-row .title em {
+            color: var(--muted);
+            font-style: italic;
+            font-size: 16px;
+            display: block;
+            margin-top: 4px;
+        }
+
+        .case-row .domain {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--ink);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .case-row .domain::before {
+            content: '◆ ';
+            color: var(--accent);
+        }
+
+        .case-row .role {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--muted);
+            text-align: right;
+            letter-spacing: 0.05em;
+        }
+
+        /* STACK */
+        .stack {
+            padding: 80px 0;
+            border-bottom: 1.5px solid var(--ink);
+        }
+
+        .stack-cols {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+        }
+
+        .stack-col h4 {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--muted);
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid var(--ink);
+        }
+
+        .stack-col ul {
+            list-style: none;
+        }
+
+        .stack-col li {
+            font-family: 'Fraunces', serif;
+            font-size: 17px;
+            padding: 6px 0;
+            color: var(--ink);
+            font-weight: 400;
+        }
+
+        .stack-col li .note {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: var(--muted);
+            margin-left: 6px;
+            text-transform: uppercase;
+        }
+
+        /* CTA / CONTACT */
+        .contact {
+            padding: 100px 0 80px;
+            text-align: center;
+            position: relative;
+        }
+
+        .contact .label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 32px;
+        }
+
+        .contact h2 {
+            font-family: 'Fraunces', serif;
+            font-weight: 300;
+            font-size: clamp(40px, 6vw, 88px);
+            line-height: 1;
+            letter-spacing: -0.03em;
+            margin-bottom: 48px;
+        }
+
+        .contact h2 em {
+            font-style: italic;
+            color: var(--accent);
+            font-weight: 400;
+        }
+
+        .contact .email {
+            display: inline-block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: clamp(18px, 2.4vw, 24px);
+            color: var(--ink);
+            text-decoration: none;
+            padding: 16px 32px;
+            border: 1.5px solid var(--ink);
+            background: var(--paper);
+            transition: all 0.2s ease;
+            box-shadow: 4px 4px 0 var(--ink);
+            letter-spacing: 0.02em;
+        }
+
+        .contact .email:hover {
+            background: var(--accent);
+            color: var(--bg);
+            border-color: var(--accent);
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0 var(--ink);
+        }
+
+        .contact .socials {
+            margin-top: 40px;
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .contact .socials a {
+            color: var(--ink);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            padding-bottom: 2px;
+            transition: border-color 0.2s ease;
+        }
+
+        .contact .socials a:hover {
+            border-color: var(--accent);
+        }
+
+        /* FOOTER */
+        footer {
+            border-top: 1.5px solid var(--ink);
+            padding: 24px 0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--muted);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* DECORATIVE ASCII art block */
+        .ascii-block {
+            position: absolute;
+            top: 80px;
+            right: -20px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            line-height: 1.1;
+            color: var(--muted);
+            opacity: 0.4;
+            white-space: pre;
+            pointer-events: none;
+            transform: rotate(8deg);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .container {
+                padding: 0 24px;
+            }
+
+            .hero {
+                padding: 56px 0 70px;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .work-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .work-cell {
+                border-right: none;
+                border-bottom: 1px solid var(--ink);
+            }
+
+            .work-cell:last-child {
+                border-bottom: none;
+            }
+
+            .case-row {
+                grid-template-columns: 60px 1fr;
+                gap: 12px;
+            }
+
+            .case-row .domain, .case-row .role {
+                grid-column: 2;
+                text-align: left;
+            }
+
+            .stack-cols {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 32px;
+            }
+
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .ascii-block {
+                display: none;
+            }
+        }
+
+        /* On-scroll reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+<!-- TICKER -->
+<div class="ticker">
+    <div class="ticker-track">
+        <span><span class="dot">●</span> Available for part-time contracts</span>
+        <span>—</span>
+        <span>15–20 hrs / week</span>
+        <span>—</span>
+        <span>Based in Katowice, PL</span>
+        <span>—</span>
+        <span>Angular · NestJS · TypeScript</span>
+        <span>—</span>
+        <span>SaaS · Payments · AI Workflows</span>
+        <span>—</span>
+        <span><span class="dot">●</span> Available for part-time contracts</span>
+        <span>—</span>
+        <span>15–20 hrs / week</span>
+        <span>—</span>
+        <span>Based in Katowice, PL</span>
+        <span>—</span>
+        <span>Angular · NestJS · TypeScript</span>
+        <span>—</span>
+        <span>SaaS · Payments · AI Workflows</span>
+        <span>—</span>
+    </div>
+</div>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <header>
+        <div class="id">
+            <span class="num">№ 001</span>
+            <span class="label">Dmytro Pron / Engineering Notebook</span>
+        </div>
+        <div class="meta">
+            <span class="status">Open to work</span>
+            <span>Vol. 2026</span>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-grid">
+            <div>
+                <div class="hero-label">Senior Full Stack Engineer</div>
+                <h1>
+                    I build <span class="italic">SaaS products</span><br>
+                    end-to-end<span class="accent">.</span>
+                </h1>
+                <p class="hero-sub">
+                    Product engineer with 5+ years shipping <strong>Angular + NestJS</strong> applications
+                    in legal-tech, fintech, and medtech. I specialize in <strong>complex integrations</strong> —
+                    payments, analytics, document workflows — and increasingly in <strong>agentic AI</strong>
+                    automation that replaces operational overhead.
+                </p>
+            </div>
+
+            <aside class="hero-card">
+                <div class="card-head">
+                    <span>Status Card</span>
+                    <span class="stamp">Open</span>
+                </div>
+                <div class="row"><span class="k">Role</span><span class="v">Senior FS Eng.</span></div>
+                <div class="row"><span class="k">Capacity</span><span class="v">15–20 h/week</span></div>
+                <div class="row"><span class="k">Location</span><span class="v">Katowice, PL</span></div>
+                <div class="row"><span class="k">Contracts</span><span class="v">B2B / JDG</span></div>
+                <div class="row"><span class="k">Timezone</span><span class="v">UTC+1</span></div>
+                <div class="row"><span class="k">Reply within</span><span class="v">24 h</span></div>
+            </aside>
+        </div>
+
+        <div class="ascii-block" aria-hidden="true">
+            ┌─┐
+            │ │ build → ship
+            └─┘ → learn
+            │
+            ▼
+            ┌─┐
+            │ │ repeat.
+            └─┘
+        </div>
+    </section>
+
+    <!-- WHAT I DO -->
+    <section class="work">
+        <div class="section-head">
+            <span><span class="index">§ 01</span> &nbsp;&nbsp; What I do</span>
+            <span>Three primary focuses</span>
+        </div>
+
+        <div class="work-grid">
+            <div class="work-cell reveal">
+                <div class="num">01 / 03</div>
+                <h3>SaaS <em>product</em><br>development</h3>
+                <p>
+                    Full feature cycles in production codebases — from discovery to deploy.
+                    Comfortable owning both halves of the stack and the architecture between them.
+                </p>
+                <div class="tags">
+                    <span class="tag">Angular</span>
+                    <span class="tag">NestJS</span>
+                    <span class="tag">NX Monorepo</span>
+                    <span class="tag">DDD</span>
+                </div>
+            </div>
+
+            <div class="work-cell reveal">
+                <div class="num">02 / 03</div>
+                <h3>Payments &amp; <em>third-party</em><br>integrations</h3>
+                <p>
+                    Battle-tested with Stripe, Solidgate, PSPDFKit, OneNotary, Intercom,
+                    PostHog, Amplitude, Growthbook. I know the edge cases you only learn
+                    by shipping.
+                </p>
+                <div class="tags">
+                    <span class="tag">Stripe</span>
+                    <span class="tag">Solidgate</span>
+                    <span class="tag">PostHog</span>
+                    <span class="tag">Webhooks</span>
+                </div>
+            </div>
+
+            <div class="work-cell reveal">
+                <div class="num">03 / 03</div>
+                <h3><em>Agentic</em> AI<br>workflows</h3>
+                <p>
+                    Designing AI agents and n8n workflows that absorb ops work — support
+                    triage, knowledge extraction, content pipelines. Fewer humans in the
+                    loop, by design.
+                </p>
+                <div class="tags">
+                    <span class="tag">n8n</span>
+                    <span class="tag">LLM APIs</span>
+                    <span class="tag">Automation</span>
+                    <span class="tag">Agents</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SELECTED WORK -->
+    <section class="cases">
+        <div class="section-head">
+            <span><span class="index">§ 02</span> &nbsp;&nbsp; Selected work</span>
+            <span>2022 — Present</span>
+        </div>
+
+        <div class="case-row reveal">
+            <div class="year">2025 →</div>
+            <div class="title">
+                Boosta — Legal-tech SaaS rebuild (US &amp; Canada)
+                <em>NX monorepo, Stripe + Affirm + Klarna, PostHog, Intercom, ActiveProspect compliance, headless
+                    WordPress blog, NestJS rewrite (DDD / Hexagonal), agentic AI workflows</em>
+            </div>
+            <div class="domain">Legal-tech</div>
+            <div class="role">Senior FS Eng.</div>
+        </div>
+
+        <div class="case-row reveal">
+            <div class="year">2024 — 25</div>
+            <div class="title">
+                Universe Group — Legal SaaS from inherited codebase
+                <em>PHP → NestJS migration, Amplitude, Growthbook A/B, PSPDFKit, OneNotary, Solidgate. n8n + AI support
+                    analyzer. Mentored team of 4 (2 FE + 2 BE)</em>
+            </div>
+            <div class="domain">Legal-tech</div>
+            <div class="role">Senior FS Eng.</div>
+        </div>
+
+        <div class="case-row reveal">
+            <div class="year">2022 — 24</div>
+            <div class="title">
+                Elinext — 9+ Angular products across domains
+                <em>LMS platform (led 2 devs), oocyte incubator monitoring (medtech), investment fund asset management,
+                    ML portfolio platform, CV manager + Chrome extension. 10+ discovery phases, ~80% conversion</em>
+            </div>
+            <div class="domain">Multi-domain</div>
+            <div class="role">Middle FS Eng.</div>
+        </div>
+
+        <div class="case-row reveal">
+            <div class="year">2021 — 22</div>
+            <div class="title">
+                Krola Consulting — Early-stage startups
+                <em>corona-anmeldung.de · punktebonus.com — Angular + Express</em>
+            </div>
+            <div class="domain">Startups</div>
+            <div class="role">Full Stack</div>
+        </div>
+    </section>
+
+    <!-- STACK -->
+    <section class="stack">
+        <div class="section-head">
+            <span><span class="index">§ 03</span> &nbsp;&nbsp; Working stack</span>
+            <span>The tools I reach for</span>
+        </div>
+
+        <div class="stack-cols">
+            <div class="stack-col">
+                <h4>Frontend</h4>
+                <ul>
+                    <li>Angular <span class="note">primary</span></li>
+                    <li>TypeScript</li>
+                    <li>NX Monorepo</li>
+                    <li>RxJS / Signals</li>
+                </ul>
+            </div>
+            <div class="stack-col">
+                <h4>Backend</h4>
+                <ul>
+                    <li>NestJS <span class="note">primary</span></li>
+                    <li>Node.js</li>
+                    <li>PostgreSQL</li>
+                    <li>DDD / Hexagonal</li>
+                </ul>
+            </div>
+            <div class="stack-col">
+                <h4>Integrations</h4>
+                <ul>
+                    <li>Stripe / Solidgate</li>
+                    <li>PSPDFKit · OneNotary</li>
+                    <li>PostHog · Amplitude</li>
+                    <li>Intercom · Zendesk</li>
+                </ul>
+            </div>
+            <div class="stack-col">
+                <h4>AI &amp; Ops</h4>
+                <ul>
+                    <li>n8n <span class="note">agents</span></li>
+                    <li>LLM APIs</li>
+                    <li>Docker · AWS</li>
+                    <li>GitHub Actions</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact">
+        <div class="label">— Section §04 — Get in touch —</div>
+        <h2>Have something <em>complex</em><br>to ship?</h2>
+        <a href="mailto:dmytropron5838@gmail.com" class="email">dmytropron5838@gmail.com</a>
+        <div class="socials">
+            <a href="https://www.linkedin.com/in/dmytro-pron/" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <a href="https://github.com/PronDmytro" target="_blank" rel="noopener">GitHub ↗</a>
+            <a href="https://t.me/dmytropron" target="_blank" rel="noopener">Telegram ↗</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <span>© 2026 Dmytro Pron — Crafted with care in Katowice</span>
+        <span>v.1.0 · last updated May 2026</span>
+    </footer>
+
+</div>
+
+<script>
+    // Subtle scroll reveal
+    const items = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+        entries.forEach((e, i) => {
+            if (e.isIntersecting) {
+                setTimeout(() => e.target.classList.add('in'), i * 60);
+                io.unobserve(e.target);
+            }
+        });
+    }, {threshold: 0.12});
+    items.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
